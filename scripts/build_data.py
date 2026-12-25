@@ -41,6 +41,14 @@ for name, cost, icost, desc in [
         'base': dict(name=name, desc=desc, bonus='', location='', cost=cost),
         'infinite': dict(name='Infinite ' + name, desc=desc, bonus=DUST, location='', cost=icost)})
 
+FGG[('is1', 'Burdie')]['infinite']['name'] = 'Infinite Burdie'  # corrected in game (v44.10)
+
+# Forme de givre (24 déc. 2026) : tous les esprits de la saison, même coût que la forme infinie.
+for (season, name), forms in FGG.items():
+    if season == 'is1':
+        forms.setdefault('frozen', dict(name='Frozen ' + name, desc=forms['base']['desc'], location='', cost=forms['infinite']['cost'],
+                                        bonus='Low chance of finding very rare loot in each chest opened.'))
+
 def official(sp):
     key = (sp['intro'], sp['name_en'].replace(' Sprite', '').strip())
     return FGG.get(key)

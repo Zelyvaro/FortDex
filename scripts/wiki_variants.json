@@ -210,6 +210,64 @@
     "file": "Nox (Out of Time) - Item - Fortnite.png",
     "id": "ESD_NoxSprite_Variant_Special"
    }
+  ],
+  "Frozen": [
+   {
+    "name": "Nox",
+    "file": "Frozen Nox - Item - Fortnite.png"
+   },
+   {
+    "name": "Specks",
+    "file": "Frozen Specks - Item - Fortnite.png"
+   },
+   {
+    "name": "Stitchup",
+    "file": "Frozen Stitchup - Item - Fortnite.png"
+   },
+   {
+    "name": "Fixem",
+    "file": "Frozen Fixem - Item - Fortnite.png"
+   },
+   {
+    "name": "Burdie",
+    "file": "Frozen Burdie - Item - Fortnite.png"
+   },
+   {
+    "name": "Durrry",
+    "file": "Frozen Durrry - Item - Fortnite.png"
+   },
+   {
+    "name": "Maddival",
+    "file": "Frozen Maddival - Item - Fortnite.png"
+   },
+   {
+    "name": "Cammo",
+    "file": "Frozen Cammo - Item - Fortnite.png"
+   },
+   {
+    "name": "Dirk",
+    "file": "Frozen Dirk - Item - Fortnite.png"
+   },
+   {
+    "name": "Fin",
+    "file": "Frozen Fin - Item - Fortnite.png"
+   },
+   {
+    "name": "Pepp",
+    "file": "Frozen Pepp - Item - Fortnite.png"
+   },
+   {
+    "name": "Chiri",
+    "file": "Frozen Chiri - Item - Fortnite.png"
+   },
+   {
+    "name": "Snowbud",
+    "file": "Frozen Snowbud - Item - Fortnite.png"
+   },
+   {
+    "name": "Glitch",
+    "file": "Frozen Glitch - Item - Fortnite.png"
+   }
   ]
  },
  "C7MS": {

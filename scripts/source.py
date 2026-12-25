@@ -28,7 +28,7 @@ SEASONS = [
     dict(id='c7ms', chapter='Chapitre 7', label='Mini-saison', name='Chasse aux trésors', name_en='Treasure Hunters', start='2026-11-01', end='2026-12-05', version='v43.00', map='Côte Brisée',
          summary="Mini-saison pirate x ONE PIECE : 17 esprits, avis de recherche menant à des coffres à esprits enterrés et boss du « Jour du capitaine » chaque dimanche."),
     dict(id='is1', chapter='Infinité', label='Saison 1', name='Infinité', name_en='Infinite', start='2026-12-05', end='2027-03-03', version='v44.00', map='Baie enclavée',
-         summary="Nouvelle ère sur la Baie enclavée : 14 esprits (dont 4 arrivés avec la Fête hivernale le 17 déc.), l'esprit Nox offert à la connexion et les formes de l'Infinité et Requiem qui génèrent de la poussière d'esprit. 7 esprits de la Saison 3 reviennent : eau, fantôme et Banane dénicheur le 5 déc., vent, Sept, aura et point zéro le 12 déc."),
+         summary="Nouvelle ère sur la Baie enclavée : 14 esprits (dont 4 arrivés avec la Fête hivernale le 17 déc.), l'esprit Nox offert à la connexion et les formes de l'Infinité et Requiem qui génèrent de la poussière d'esprit. La forme de givre arrive le 24 déc. sur les 14 esprits. 7 esprits de la Saison 3 reviennent : eau, fantôme et Banane dénicheur le 5 déc., vent, Sept, aura et point zéro le 12 déc."),
 ]
 
 RARITIES = [
@@ -55,13 +55,14 @@ VARIANTS = {
     'fortune':       dict(name='Chanceux', name_en='Fortune', effect="Révèle les coffres à proximité."),
     'cursed':        dict(name='Maudit', name_en='Cursed', effect="Augmente les chances de trouver des variantes rares, mais l'eau vous inflige des dégâts."),
     'infinite':      dict(name='Infinité', name_en='Infinite', effect="Génère passivement de la poussière d'esprit dans certains lieux de la Baie enclavée."),
+    'frozen':        dict(name='Givre', name_en='Frozen', effect="Faible chance de trouver du butin très rare dans chaque coffre ouvert."),
     'outoftime':     dict(name='Requiem', name_en='Out of Time', effect="Génère passivement de la poussière d'esprit dans certains lieux de la Baie enclavée."),
 }
 
 # Correspondance onglet du wiki -> identifiant de variante
 WIKI_VARIANT = {'Base': 'base', 'Gold': 'gold', 'Gummy': 'gummy', 'Galaxy': 'galaxy', 'Holofoil': 'holofoil', 'Cube': 'cube', 'Quack': 'quack', 'Gem': 'gem',
                 'Cheat Master': 'cheatmaster', 'Loot Hacker': 'loothacker', 'Bounty Hunter': 'bountyhunter', 'Trick or Treat': 'trickortreat',
-                'Fortune': 'fortune', 'Cursed': 'cursed', 'Infinite': 'infinite', 'Out of Time': 'outoftime'}
+                'Fortune': 'fortune', 'Cursed': 'cursed', 'Infinite': 'infinite', 'Out of Time': 'outoftime', 'Frozen': 'frozen'}
 
 C7_OBTAIN = "Dans la nature, les coffres, les coffres rares et les coffres à esprits ; à extraire pour le garder définitivement."
 STARTER = "Esprit de départ : proposé au choix parmi 3 esprits rares lors de la première connexion de la saison."
@@ -272,31 +273,31 @@ SPRITES = [
     # Noms, numéros, talents et textes FR relevés dans le Codex des esprits du jeu (captures du 9 déc. 2026).
     s('nox', 'Nox', 'IS1', "Nox", 'Nox', 'legendary', 100, 'is1', 'v44.00 – 5 déc. 2026', None,
       "Tous les délais de récupération et de rechargement sont réduits ! La réduction augmente à chaque gain de niveau !",
-      ["Offert à la première connexion de la saison.", C7_OBTAIN], ['Départ'], ability="Vitesse de Nox", vnames={'outoftime': "Nox (Requiem)", 'infinite': "Nox de l'Infinité"}),
+      ["Offert à la première connexion de la saison.", "Forme de givre : récompense pour 12 esprits maîtrisés.", C7_OBTAIN], ['Départ'], ability="Vitesse de Nox", vnames={'outoftime': "Nox (Requiem)", 'infinite': "Nox de l'Infinité", 'frozen': "Nox de givre"}),
     s('specks', 'Specks', 'IS1', "Miss Malice", 'Specks', 'rare', 1250, 'is1', 'v44.00 – 5 déc. 2026', None,
       "Les esprits dans votre inventaire reçoivent un pourcentage de l'EXP d'esprit que vous gagnez. Le pourcentage augmente à chaque gain de niveau !",
-      ability="Sagesse partagée", vnames={'infinite': "Miss Malice de l'Infinité"}),
+      ability="Sagesse partagée", vnames={'infinite': "Miss Malice de l'Infinité", 'frozen': "Miss Malice de givre"}),
     s('stitchup', 'Stitchup', 'IS1', "Dr Bobo", 'Stitchup', 'rare', 1250, 'is1', 'v44.00 – 5 déc. 2026', None,
       "Tous les effets de soin soignent désormais plus ! Le bonus augmente à chaque gain de niveau !",
-      ability="Premiers soins", vnames={'infinite': "Dr Bobo de l'Infinité"}),
+      ability="Premiers soins", vnames={'infinite': "Dr Bobo de l'Infinité", 'frozen': "Dr Bobo de givre"}),
     s('fixem', 'Fixem', 'IS1', "Mécanou", 'Fixem', 'rare', 1250, 'is1', 'v44.00 – 5 déc. 2026', None,
       "Les véhicules que vous pilotez ont plus de PV et consomment moins de carburant. Le nombre de PV supplémentaires augmente à chaque gain de niveau !",
-      ability="Blindage", vnames={'infinite': "Mécanou de l'Infinité"}),
+      ability="Blindage", vnames={'infinite': "Mécanou de l'Infinité", 'frozen': "Mécanou de givre"}),
     s('burdie', 'Burdie', 'IS1', "Burdies", 'Burdie', 'epic', 1500, 'is1', 'v44.00 – 5 déc. 2026', None,
       "Les alliés à proximité reçoivent une partie des soins de n'importe quel objet à usage unique de soin que vous utilisez. Le montant partagé augmente à chaque gain de niveau !",
-      ability="Collation partagée", vnames={'infinite': "Burdies de l'Infinité"}),
+      ability="Collation partagée", vnames={'infinite': "Burdies de l'Infinité", 'frozen': "Burdies de givre"}),
     s('maddival', 'Maddival', 'IS1', "Mehdival", 'Maddival', 'epic', 1500, 'is1', 'v44.00 – 5 déc. 2026', None,
       "Quand votre bouclier se brise, une mini bulle protectrice apparaît sur vous ! La durée de la bulle augmente à chaque gain de niveau !",
-      ability="Détermination du chevalier", vnames={'infinite': "Mehdival de l'Infinité"}),
+      ability="Détermination du chevalier", vnames={'infinite': "Mehdival de l'Infinité", 'frozen': "Mehdival de givre"}),
     s('durrry', 'Durrry', 'IS1', "Durrr", 'Durrry', 'epic', 1500, 'is1', 'v44.00 – 5 déc. 2026', None,
       "Chance de trouver de la nourriture en fouillant des contenants. La nourriture confère un bonus de soins ! Les chances augmentent à chaque gain de niveau !",
-      ability="5 fruits et légumes par jour", vnames={'infinite': "Durrr de l'Infinité"}),
-    s('cammo', 'Cammo', 'IS1', "Cammo", 'Cammo', 'legendary', 1750, 'is1', 'v44.00 – 5 déc. 2026', None,
+      ability="5 fruits et légumes par jour", vnames={'infinite': "Durrr de l'Infinité", 'frozen': "Durrr de givre"}),
+    s('cammo', 'Cammo', 'IS1', "Arty", 'Cammo', 'legendary', 1750, 'is1', 'v44.00 – 5 déc. 2026', None,
       "Vous octroie des munitions à chaque gain de niveau ! Au niveau max, vous octroie des munitions à chaque élimination !",
-      ability="Arsenal complet", vnames={'infinite': "Arty de l'Infinité"}),
+      ability="Arsenal complet", vnames={'infinite': "Arty de l'Infinité", 'frozen': "Arty de givre"}),
     s('dirk', 'Dirk', 'IS1', "Roublarde", 'Dirk', 'legendary', 1750, 'is1', 'v44.00 – 5 déc. 2026', None,
       "Accroupissez-vous pendant quelques secondes pour bénéficier de l'effet Camouflage pendant une certaine durée. La durée augmente à chaque gain de niveau !",
-      ability="Infiltration silencieuse", vnames={'infinite': "Roublarde de l'Infinité"}),
+      ability="Infiltration silencieuse", vnames={'infinite': "Roublarde de l'Infinité", 'frozen': "Roublarde de givre"}),
     s('fin', 'Fin', 'IS1', "Esprit Fin", 'Fin', 'mythic', 2000, 'is1', 'v44.00 – 5 déc. 2026', None,
       "Quand vous êtes un Infinite au niveau max, vous pouvez équiper 2 objets de rareté Infinie."),
 
@@ -304,16 +305,16 @@ SPRITES = [
     # Noms, numéros, raretés, talents et textes FR relevés dans le Codex des esprits du jeu (captures du 17 déc. 2026).
     s('pepp', 'Pepp', 'IS1', "Carolina", 'Pepp', 'rare', 1250, 'is1', 'v44.10 – 17 déc. 2026', None,
       "Quand vous sprintez, vous gagnez un effet pimenté pendant quelques secondes. Le temps de recharge est réduit à chaque gain de niveau !",
-      ability="Foulées épicées", vnames={'infinite': "Carolina de l'Infinité"}),
+      ability="Foulées épicées", vnames={'infinite': "Carolina de l'Infinité", 'frozen': "Carolina de givre"}),
     s('chiri', 'Chiri', 'IS1', "Pom-Pom", 'Chiri', 'epic', 1500, 'is1', 'v44.10 – 17 déc. 2026', None,
       "Vous réanimez vos alliés plus rapidement et vice-versa. La vitesse de réanimation augmente à chaque gain de niveau !",
-      ability="Encouragements", vnames={'infinite': "Pom-Pom de l'Infinité"}),
+      ability="Encouragements", vnames={'infinite': "Pom-Pom de l'Infinité", 'frozen': "Pom-Pom de givre"}),
     s('snowbud', 'Snowbud', 'IS1', "Nieves", 'Snowbud', 'legendary', 1750, 'is1', 'v44.10 – 17 déc. 2026', None,
       "Renforce vos glissades avec de la glace pour glisser plus vite. La vitesse augmente à chaque gain de niveau !",
-      ability="Surprise enneigée", vnames={'infinite': "Nieves de l'Infinité"}),
+      ability="Surprise enneigée", vnames={'infinite': "Nieves de l'Infinité", 'frozen': "Nieves de givre"}),
     s('glitch', 'Glitch', 'IS1', "Glitch", 'Glitch', 'mythic', 2000, 'is1', 'v44.10 – 17 déc. 2026', None,
       "À chaque gain de niveau, un objet aléatoire de l'inventaire du joueur est amélioré !",
-      ability="Erreur 404", vnames={'infinite': "Glitch de l'Infinité"}),
+      ability="Erreur 404", vnames={'infinite': "Glitch de l'Infinité", 'frozen': "Glitch de givre"}),
 ]
 
 GUIDE = {
