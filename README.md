@@ -6,9 +6,9 @@
 
 | Plateforme | Lien |
 |---|---|
-| Windows | [FortDex-Setup.exe (dernière version)](https://github.com/PrimeSyntaxTiktok/FORTDEX/releases/latest) |
-| Android | [FortDex.apk (dernière version)](https://github.com/PrimeSyntaxTiktok/FORTDEX/releases/latest) |
-| Web | https://primesyntaxtiktok.github.io/FORTDEX/ |
+| Windows | [FortDex-Setup.exe (dernière version)](https://github.com/Zelyvaro/FORTDEX/releases/latest) |
+| Android | [FortDex.apk (dernière version)](https://github.com/Zelyvaro/FORTDEX/releases/latest) |
+| Web | https://zelyvaro.github.io/FORTDEX/ |
 
 Les applications se mettent à jour toutes seules depuis les releases de ce dépôt, et la liste des esprits se met à jour depuis `app/data/esprits.json` sans réinstallation.
 

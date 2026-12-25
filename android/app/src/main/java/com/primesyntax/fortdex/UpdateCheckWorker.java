@@ -37,7 +37,7 @@ import java.util.concurrent.TimeUnit;
  */
 public class UpdateCheckWorker extends Worker {
 
-    private static final String LATEST = "https://api.github.com/repos/PrimeSyntaxTiktok/FORTDEX/releases/latest";
+    private static final String LATEST = "https://api.github.com/repos/Zelyvaro/FORTDEX/releases/latest";
     private static final String CHANNEL = "updates";
     private static final String WORK = "fortdex-update-check";
     private static final int NOTIF_ID = 4201;

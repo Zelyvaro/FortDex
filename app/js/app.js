@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  const REMOTE_BASE = 'https://raw.githubusercontent.com/PrimeSyntaxTiktok/FORTDEX/main/app/';
+  const REMOTE_BASE = 'https://raw.githubusercontent.com/Zelyvaro/FORTDEX/main/app/';
   const LS = { data: 'fortdex.data', coll: 'fortdex.collection', prefs: 'fortdex.prefs', filters: 'fortdex.filters.v2', owner: 'fortdex.collOwner' };
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
@@ -566,7 +566,7 @@
         <div class="downloads">
           <button class="btn" data-dl="exe">${ICON.windows} Windows</button>
           <button class="btn" data-dl="apk">${ICON.android} Android</button>
-          <button class="btn" data-link="https://primesyntaxtiktok.github.io/FORTDEX/">${ICON.globe} Web</button>
+          <button class="btn" data-link="https://zelyvaro.github.io/FORTDEX/">${ICON.globe} Web</button>
           <button class="btn ghost" data-link="https://github.com/${Platform.repo}">${ICON.github} GitHub</button>
         </div>
         <p class="legal">${L('Application de fan non officielle, non affiliée à Epic Games. Fortnite et les esprits sont des marques et créations d’Epic Games, Inc.', 'Unofficial fan app, not affiliated with Epic Games. Fortnite and Sprites are trademarks and creations of Epic Games, Inc.')}</p>
@@ -575,7 +575,7 @@
   };
 
   /* ───────────── Amis & mode duo ───────────── */
-  const INVITE_BASE = 'https://primesyntaxtiktok.github.io/FORTDEX/#/amis/';
+  const INVITE_BASE = 'https://zelyvaro.github.io/FORTDEX/#/amis/';
   let FR = { friends: [], incoming: [], outgoing: [], ready: false };
   const FCOLL = new Map();
   let frUnsub = null, frResults = null, frQuery = '';

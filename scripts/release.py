@@ -32,4 +32,4 @@ run('git', 'commit', '-m', f'FortDex v{v}' + chr(10) * 2 + 'Co-Authored-By: Clau
 run('git', 'tag', f'v{v}')
 run('git', 'push', 'origin', 'main')
 run('git', 'push', 'origin', f'v{v}')
-print(f'\nv{v} poussée : suis la compilation sur https://github.com/PrimeSyntaxTiktok/FORTDEX/actions')
+print(f'\nv{v} poussée : suis la compilation sur https://github.com/Zelyvaro/FORTDEX/actions')
