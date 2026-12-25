@@ -2,7 +2,7 @@
    Gère les mises à jour automatiques de l'application via les releases GitHub. */
 (function () {
   'use strict';
-  const REPO = 'Zelyvaro/FORTDEX';
+  const REPO = 'Zelyvaro/FortDex';
   const API = `https://api.github.com/repos/${REPO}/releases/latest`;
   const cap = window.Capacitor;
   const isAndroid = !!(cap && typeof cap.isNativePlatform === 'function' && cap.isNativePlatform());

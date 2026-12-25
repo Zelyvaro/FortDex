@@ -1,14 +1,14 @@
 {
   "name": "fortdex",
   "productName": "FortDex",
-  "version": "1.9.10",
+  "version": "1.9.11",
   "description": "FortDex — tous les esprits de Fortnite, saison par saison. Explore. Découvre. Collectionne.",
   "author": "Zelyvaro",
   "license": "UNLICENSED",
   "private": true,
   "main": "electron/main.js",
-  "homepage": "https://github.com/Zelyvaro/FORTDEX",
-  "repository": { "type": "git", "url": "https://github.com/Zelyvaro/FORTDEX.git" },
+  "homepage": "https://github.com/Zelyvaro/FortDex",
+  "repository": { "type": "git", "url": "https://github.com/Zelyvaro/FortDex.git" },
   "scripts": {
     "version:sync": "node scripts/sync-version.js",
     "data": "python scripts/build_data.py",
@@ -56,6 +56,6 @@
       "language": "1036",
       "include": "build/installer.nsh"
     },
-    "publish": [{ "provider": "github", "owner": "Zelyvaro", "repo": "FORTDEX", "releaseType": "release" }]
+    "publish": [{ "provider": "github", "owner": "Zelyvaro", "repo": "FortDex", "releaseType": "release" }]
   }
 }

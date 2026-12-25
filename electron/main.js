@@ -95,7 +95,7 @@ function ensureUpdateTask() {
 
 /* Connexion Google : Google refuse les fenêtres intégrées, on passe par le navigateur de l'ordinateur.
    La page de connexion renvoie le jeton vers un petit serveur local éphémère (127.0.0.1). */
-const AUTH_PAGE = 'https://zelyvaro.github.io/FORTDEX/auth.html';
+const AUTH_PAGE = 'https://zelyvaro.github.io/FortDex/auth.html';
 let authFlow = null;
 function stopAuth(err) {
   if (!authFlow) return;

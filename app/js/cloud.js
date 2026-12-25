@@ -11,7 +11,7 @@
     appId: '1:625395489880:web:14d8a071d7573d93dafe2d',
   };
   const RELAY = 'https://fortdex-relay.fortdex-relay.workers.dev';
-  const AUTH_PAGE = 'https://zelyvaro.github.io/FORTDEX/auth.html';
+  const AUTH_PAGE = 'https://zelyvaro.github.io/FortDex/auth.html';
   const PLAT = Platform.kind; // windows | android | web
   const TZ = 'Europe/Paris';
   const LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
