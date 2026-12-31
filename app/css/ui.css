@@ -187,10 +187,10 @@ body.gated .app, body.gated #modal { display: none !important; }
 .vcrown.on { color: #ffd34d; border-color: rgba(255, 211, 77, .85); background: rgba(46, 32, 0, .78); box-shadow: 0 0 12px rgba(255, 207, 74, .5); }
 .vcrown.on svg { fill: currentColor; stroke: none; }
 /* Amis qui ont la variante */
-.vfri { position: absolute; top: 5px; left: 50%; z-index: 2; width: 28px; height: 28px; margin-left: -14px; padding: 0; border-radius: 50%; border: 1.4px solid color-mix(in srgb, #62d6ff 70%, transparent); background: rgba(4, 26, 34, .8); display: grid; place-items: center; color: #62d6ff; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform .12s, box-shadow .15s; }
+.vfri { position: absolute; top: 5px; left: 50%; z-index: 2; width: 28px; height: 28px; margin-left: -14px; padding: 0; border-radius: 50%; border: 1.6px solid #fff; background: #ff1fa2; box-shadow: 0 0 12px rgba(255, 31, 162, .85); display: grid; place-items: center; color: #fff; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform .12s, box-shadow .15s; }
 .vfri::after { content: ''; position: absolute; inset: -6px -3px; }
-.vfri svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linejoin: round; stroke-linecap: round; }
-.vfri:hover, .vfri.open { transform: scale(1.1); box-shadow: 0 0 12px color-mix(in srgb, #62d6ff 50%, transparent); }
+.vfri svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
+.vfri:hover, .vfri.open { transform: scale(1.1); background: #ff4db8; box-shadow: 0 0 18px #ff1fa2; }
 .vfri.big { position: relative; top: 0; left: 0; margin: 0; width: 42px; height: 42px; flex: none; }
 .vfri.big svg { width: 23px; height: 23px; }
 .form-row .vfri { position: relative; top: 0; left: 0; margin: 0; width: 30px; height: 30px; flex: none; }
