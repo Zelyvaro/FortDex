@@ -436,10 +436,10 @@
 
   /* Collection d'un ami (lecture seule, en temps réel). */
   function watchMemberColl(uid, cb) {
-    if (MOCK) { setTimeout(() => cb({ mock: true }), 120); return () => {}; }
+    if (MOCK) { setTimeout(() => cb({ mock: true, theme: 'br04', rw: { v: 2, own: ['bn-br-04', 'th-br04', 'ti-br-ciel'], eq: { bn: 'bn-br-04', ti: 'ti-br-ciel' } } }), 120); return () => {}; }
     if (!user) return () => {};
     return db.collection('fortdexUsers').doc(uid).collection('data').doc('state').onSnapshot(
-      s => cb(s.exists ? { coll: s.data().coll || {}, updatedAtMs: s.data().updatedAtMs || 0, rw: (s.data().prefs || {}).rw || null } : { coll: {} }),
+      s => cb(s.exists ? { coll: s.data().coll || {}, updatedAtMs: s.data().updatedAtMs || 0, rw: (s.data().prefs || {}).rw || null, theme: (s.data().prefs || {}).theme || null } : { coll: {} }),
       e => cb({ error: (e && e.code) || 'error' }));
   }
   const myCode = () => (profile && profile.regNumber) || (MOCK ? 42 : null);

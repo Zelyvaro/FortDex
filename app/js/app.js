@@ -29,6 +29,7 @@
     github: '<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .6 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>',
     user: '<svg viewBox="0 0 24 24"><path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-4.4 0-9 2.2-9 5.5V22h18v-2.5c0-3.3-4.6-5.5-9-5.5z"/></svg>',
     lock: '<svg viewBox="0 0 24 24"><path d="M6 10V8a6 6 0 1 1 12 0v2h1a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V11a1 1 0 0 1 1-1zm2 0h8V8a4 4 0 0 0-8 0z"/></svg>',
+    users: '<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.6"/><path d="M2.4 19.4c0-3.4 2.9-5.6 6.6-5.6s6.6 2.2 6.6 5.6z"/><path d="M15.4 4.7a3.6 3.6 0 0 1 0 6.6M17.6 14.3c2.5.7 4 2.6 4 5.1h-2.6"/></svg>',
     logout: '<svg viewBox="0 0 24 24"><path d="M10 17v-3H3v-4h7V7l5 5zm2-15h7a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2h-7v-2h7V4h-7z"/></svg>',
     plus: '<svg viewBox="0 0 24 24"><path d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"/></svg>',
     share: '<svg viewBox="0 0 24 24"><path d="M18 16a3 3 0 0 0-2.4 1.2l-6.7-3.4a3 3 0 0 0 0-1.6l6.7-3.4A3 3 0 1 0 15 7l-6.7 3.4a3 3 0 1 0 0 3.2L15 17a3 3 0 1 0 3-1z"/></svg>',
@@ -192,11 +193,64 @@
   const crTitle = on => on ? L('Maîtrisée · toucher pour retirer', 'Mastered · tap to remove') : L('Marquer comme maîtrisée (niveau 5)', 'Mark as mastered (level 5)');
   const chkBtn = (sp, v, cls = '') => { const on = hasF(sp.id, v.id); return `<button class="vchk ${cls} ${on ? 'on' : ''}" data-chk="${sp.id}" data-v="${v.id}" aria-pressed="${on}" title="${chkTitle(on)}">${ICON.chk}</button>`; };
   const vcrBtn = (sp, v, cls = '') => { const on = hasM(sp.id, v.id); return `<button class="vcrown ${cls} ${on ? 'on' : ''}" data-vcrown="${sp.id}" data-v="${v.id}" aria-pressed="${on}" title="${crTitle(on)}">${ICON.crown}</button>`; };
+  /* Amis qui ont une variante que je n'ai pas : bouton entre la couronne et la coche, liste des pseudos au survol (ou au toucher). */
+  const friOwners = (id, v) => FR.friends.filter(f => { const w = FCOLL.get(f.uid); return w && w.coll && fHas(w.coll, id, v, 'f'); });
+  const friBtn = (sp, v, cls = '') => (hasF(sp.id, v.id) || !friOwners(sp.id, v.id).length) ? '' : `<button class="vfri ${cls}" data-fri="${sp.id}" data-v="${v.id}" aria-haspopup="true" aria-label="${L('Amis qui l’ont', 'Friends who have it')}">${ICON.users}</button>`;
+  function paintOwners(root = document) {
+    root.querySelectorAll('.vchk').forEach(c => {
+      const sp = IDX.sprite[c.dataset.chk], v = sp && sp.variants.find(x => x.id === c.dataset.v); if (!v) return;
+      const cur = c.parentNode.querySelector(':scope > .vfri'), html = friBtn(sp, v, c.classList.contains('big') ? 'big' : '');
+      if (!!cur === !!html) return;
+      if (cur) cur.remove(); else c.insertAdjacentHTML('beforebegin', html);
+    });
+    if (friFor && !friFor.isConnected) friClose();
+  }
+  let friFor = null, friPop = null, friTimer = null, friTouch = false, ownersTimer = null;
+  const queueOwners = () => { clearTimeout(ownersTimer); ownersTimer = setTimeout(paintOwners, 80); };
+  function friClose() {
+    clearTimeout(friTimer); friTimer = null;
+    if (friPop) friPop.remove();
+    if (friFor) friFor.classList.remove('open');
+    friPop = friFor = null;
+  }
+  function friOpen(btn) {
+    clearTimeout(friTimer); friTimer = null;
+    if (friFor === btn) return;
+    friClose();
+    const id = btn.dataset.fri, v = btn.dataset.v, list = friOwners(id, v); if (!list.length) return;
+    friFor = btn; btn.classList.add('open');
+    friPop = document.createElement('div');
+    friPop.className = 'fri-pop';
+    friPop.innerHTML = list.map(f => `<a href="#/duo/${esc(f.uid)}">${avatar(f)}<b>${esc(f.pseudo)}</b>${fHas(FCOLL.get(f.uid).coll, id, v, 'm') ? `<i title="${L('Maîtrisée', 'Mastered')}">${ICON.crown}</i>` : ''}</a>`).join('');
+    document.body.appendChild(friPop);
+    const r = btn.getBoundingClientRect(), w = friPop.offsetWidth, h = friPop.offsetHeight;
+    const up = r.bottom + 6 + h > innerHeight - 8 && r.top - 6 - h > 8;
+    friPop.classList.toggle('up', up);
+    friPop.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2)) + 'px';
+    friPop.style.top = (up ? r.top - 6 - h : r.bottom + 6) + 'px';
+  }
+  function friInit() {
+    document.addEventListener('pointerdown', e => {
+      friTouch = e.pointerType !== 'mouse';
+      if (friPop && !e.target.closest('.fri-pop, .vfri')) friClose();
+    }, true);
+    document.addEventListener('pointerover', e => {
+      if (e.pointerType !== 'mouse') return;
+      const b = e.target.closest('.vfri');
+      if (b) friOpen(b);
+      else if (friPop && e.target.closest('.fri-pop')) { clearTimeout(friTimer); friTimer = null; }
+      else if (friPop && !friTimer) friTimer = setTimeout(friClose, 180);
+    });
+    document.addEventListener('scroll', e => { if (friPop && !friPop.contains(e.target)) friClose(); }, true);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && friPop) { e.stopPropagation(); friClose(); } }, true);
+    window.addEventListener('hashchange', friClose);
+    window.addEventListener('resize', friClose);
+  }
   function vtile(sp, v) {
     const on = hasF(sp.id, v.id), m = hasM(sp.id, v.id);
     return `<div class="vtile ${on ? 'on' : ''} ${m ? 'm' : ''}" data-tile="${sp.id}|${v.id}">
       <button class="vt-art" data-open="${sp.id}" data-ov="${v.id}" title="${esc(spName(sp))} · ${esc(vLabel(sp, v))}">${art(sp, v.img || sp.img)}</button>
-      <span class="vt-name ${EN() ? 'long' : ''}">${esc(vLabel(sp, v))}</span>${chkBtn(sp, v)}${vcrBtn(sp, v)}</div>`;
+      <span class="vt-name ${EN() ? 'long' : ''}">${esc(vLabel(sp, v))}</span>${vcrBtn(sp, v)}${friBtn(sp, v)}${chkBtn(sp, v)}</div>`;
   }
   function rowChk(sp) {
     const of = ownedForms(sp), tot = sp.variants.length;
@@ -241,6 +295,7 @@
         const c = tile.querySelector('.vchk'); c.classList.toggle('on', on); c.setAttribute('aria-pressed', on); c.title = chkTitle(on);
         const k = tile.querySelector('.vcrown'); k.classList.toggle('on', m); k.setAttribute('aria-pressed', m); k.title = crTitle(m);
       });
+      paintOwners(row);
       row.classList.toggle('done', isComplete(sp));
       const rc = row.querySelector('.rchk'); if (rc) rc.outerHTML = rowChk(sp);
       const cr = row.querySelector('.srow-side .crown'); if (cr) cr.outerHTML = rowCrown(sp);
@@ -607,11 +662,13 @@
         FCOLL.set(f.uid, w);
         w.unsub = Cloud.watchMemberColl(f.uid, r => {
           w.error = r.error || null;
+          w.rw = r.rw || null; w.theme = r.theme || null;
           w.coll = r.error ? null : (r.mock ? mockColl(f.uid) : migrateColl({ sprites: r.coll || {} }).sprites);
           onFriendData(f.uid);
         });
       });
       paintFriendBadge();
+      queueOwners();
       if (ROUTE.name === 'amis') { paintFriends(); paintResults(); paintInvite(); }
       if (ROUTE.name === 'duo') render(true);
     });
@@ -622,6 +679,7 @@
     b.textContent = n; b.hidden = !n;
   }
   function onFriendData(uid) {
+    queueOwners();
     if (ROUTE.name === 'amis') paintFriends();
     if (ROUTE.name === 'duo' && ROUTE.arg === uid) paintDuo();
   }
@@ -729,22 +787,40 @@
     if (!f) return `<div class="empty"><b>${L('Cet ami n’est pas dans ta liste', 'This friend is not in your list')}</b><a class="btn" href="#/amis">${L('Amis', 'Friends')}</a></div>`;
     return `<div class="crumbs duo-crumbs"><a href="#/amis">${L('Amis', 'Friends')}</a> › Duo</div>
     <div class="page-head duo-head"><div class="duo-vs">${avatar(Cloud.profile ? { uid: Cloud.user.uid, pseudo: Cloud.profile.pseudo } : { uid: 'me', pseudo: '?' })}<span class="vs">VS</span>${avatar(f)}</div><h1 class="h-display">${esc(f.pseudo)}</h1><small class="dim">${regStr(f.regNumber)}</small><button class="btn sm ghost duo-rm" data-act="fr-unfriend" data-uid="${esc(f.uid)}">${L('Retirer', 'Remove')}</button></div>
+    <div id="duoProf" class="duo-cards"></div>
     <div id="duoBody"></div>`;
   };
+  /* Profil personnalisé d'un joueur : son fond animé, sa bannière, son titre. */
+  function profileStage(info, rw, theme, cls) {
+    const th = FX.THEMES.find(t => t.id === theme && (!t.lock || Rewards.owns(rw, 'th-' + t.id))) || FX.THEMES[0];
+    const bn = Rewards.BY_ID[Rewards.shown(rw, 'bn')], ti = Rewards.BY_ID[Rewards.shown(rw, 'ti')];
+    const fact = (k, v) => `<div><small>${k}</small><b>${esc(v)}</b></div>`;
+    return `<section class="pstage ${cls}">
+      <div class="ps-bg" style="--a:${th.sw[0]}"><canvas data-fx="${th.id}" aria-hidden="true"></canvas></div>
+      ${playerCard(info, rw)}
+      <div class="ps-facts">${fact(L('Bannière', 'Banner'), itemName(bn))}${fact(L('Titre', 'Title'), itemName(ti))}${fact(L('Fond', 'Background'), L(th.fr, th.en))}</div>
+    </section>`;
+  }
+  function paintDuoProfiles(f, w) {
+    const box = $('#duoProf'); if (!box) return;
+    const p = Cloud.profile || {}, u = Cloud.user || {};
+    const html = profileStage({ pseudo: p.pseudo || L('Toi', 'You'), reg: p.regNumber, photo: u.photoURL }, RW(), PREFS.theme, 'me')
+      + profileStage({ pseudo: f.pseudo, reg: f.regNumber }, Rewards.norm(w.rw), w.theme, 'his');
+    if (box._html !== html) { box._html = html; box.innerHTML = html; }
+  }
   function paintDuo() {
     const box = $('#duoBody'); if (!box) return;
     const uid = ROUTE.arg, f = FR.friends.find(x => x.uid === uid), w = FCOLL.get(uid);
     if (!f) return;
     if (!w || (!w.coll && !w.error)) { box.innerHTML = '<div class="panel"><div class="chart-wait fr-wait"></div></div>'; return; }
     if (w.error) { box.innerHTML = `<div class="empty"><b>${L('Collection indisponible', 'Collection unavailable')}</b></div>`; return; }
+    paintDuoProfiles(f, w);
     if (!DUO.season) DUO.season = latestSeason();
     const c = w.coll, mode = DUO.mode, season = DUO.season, n = duoCounts(c, mode, season);
     const me = (Cloud.profile && Cloud.profile.pseudo) || L('Toi', 'You');
     if (!['ineed', 'heneeds', 'none'].includes(DUO.filter)) DUO.filter = 'heneeds';
     const card = (k, cls) => `<button class="panel kpi duo-k ${cls} ${DUO.filter === k ? 'on' : ''}" data-duof="${k}"><span class="duo-txt">${duoTxt(k, n[k], f.pseudo, x => `<b>${x}</b>`)}</span></button>`;
-    const meP = Cloud.profile || {};
-    let html = `<div class="duo-cards">${playerCard({ pseudo: meP.pseudo || me, reg: meP.regNumber }, RW(), true)}${playerCard({ pseudo: f.pseudo, reg: f.regNumber }, Rewards.norm(w.rw), true)}</div>
-      <div class="duo-bars panel">
+    let html = `<div class="duo-bars panel">
         <div class="duo-bar"><span class="lbl">${esc(me)}</span><div class="track"><i style="width:${pct(n.mine, n.total)}%"></i></div><span class="v">${n.mine}/${n.total}</span></div>
         <div class="duo-bar his"><span class="lbl">${esc(f.pseudo)}</span><div class="track"><i style="width:${pct(n.his, n.total)}%"></i></div><span class="v">${n.his}/${n.total}</span></div>
         <div class="duo-tools"><select class="select" data-duos><option value="all">${L('Toutes les saisons', 'All seasons')}</option>${spriteSeasons().slice().reverse().map(s => `<option value="${s.id}" ${season === s.id ? 'selected' : ''}>${esc(seasonShort(s.id))} — ${esc(seasonNm(s))}</option>`).join('')}</select><div class="seg duo-mode"><button class="${mode === 'f' ? 'on' : ''}" data-duom="f">${ICON.chk} ${L('Obtenues', 'Owned')}</button><button class="${mode === 'm' ? 'on' : ''}" data-duom="m">${ICON.crown} ${L('Maîtrisées', 'Mastered')}</button></div></div>
@@ -805,7 +881,7 @@
     <div class="detail">
       <div class="detail-art">
         ${art(sp, v.img || sp.img)}
-        <div class="vsel"><span class="vname">${esc(vLabel(sp, v))}</span><span class="vsel-btns">${vcrBtn(sp, v, 'big')}${chkBtn(sp, v, 'big')}</span></div>
+        <div class="vsel"><span class="vname">${esc(vLabel(sp, v))}</span><span class="vsel-btns">${vcrBtn(sp, v, 'big')}${friBtn(sp, v, 'big')}${chkBtn(sp, v, 'big')}</span></div>
         ${sp.variants.length > 1 ? `<div class="vthumbs">${sp.variants.map(x => `<button class="vthumb ${x.id === v.id ? 'sel' : ''} ${hasF(sp.id, x.id) ? 'on' : ''} ${hasM(sp.id, x.id) ? 'm' : ''}" data-variant="${x.id}" title="${esc(vLabel(sp, x))}">${art(sp, x.img || sp.img)}<span class="tk">${ICON.chk}</span><span class="tc">${ICON.crown}</span></button>`).join('')}</div>` : ''}
         ${sp.variants.length > 1 && v.id !== 'base' && vBonus(v) ? `<div class="vchip"><b>${esc(vLabel(sp, v))}</b><span>${esc(vBonus(v))}</span></div>` : ''}
       </div>
@@ -825,7 +901,7 @@
         <div class="block"><h4>${L('Disponible pendant', 'Available during')}</h4><div class="tags">${avail}</div></div>
         ${rel ? `<div class="block"><h4>${L('Autre version', 'Other version')}</h4><button class="btn sm" data-open="${rel.id}">${esc(spName(rel))} · ${esc(seasonShort(rel.season))} ${ICON.right}</button></div>` : ''}
         <div class="collect-box">
-          <div class="forms">${sp.variants.map(x => `<div class="form-row ${hasF(sp.id, x.id) ? 'on' : ''}"><span>${esc(vLabel(sp, x))}</span>${vcrBtn(sp, x)}${chkBtn(sp, x)}</div>`).join('')}</div>
+          <div class="forms">${sp.variants.map(x => `<div class="form-row ${hasF(sp.id, x.id) ? 'on' : ''}"><span>${esc(vLabel(sp, x))}</span>${vcrBtn(sp, x)}${friBtn(sp, x)}${chkBtn(sp, x)}</div>`).join('')}</div>
           ${sp.variants.length > 1 ? `<div class="collect-actions"><button class="btn sm" data-act="all-forms">${ICON.chk} ${L('Tout obtenu', 'All owned')}</button><button class="btn sm" data-act="all-master">${ICON.crown} ${L('Tout maîtrisé', 'All mastered')}</button><button class="btn sm ghost" data-act="no-forms">${L('Tout retirer', 'Clear')}</button></div>` : ''}
         </div>
         <div class="detail-nav">
@@ -916,6 +992,9 @@
   }
   function onClick(ev) {
     const t = ev.target;
+    const fb = t.closest('[data-fri]');
+    if (fb) { ev.preventDefault(); if (friTouch && friFor === fb) friClose(); else friOpen(fb); return; }
+    if (friPop && t.closest('.fri-pop a')) friClose();
     const chk = t.closest('[data-chk]');
     if (chk) {
       ev.preventDefault();
@@ -1542,6 +1621,7 @@
   /* ───────────── Démarrage ───────────── */
   function bindUi() {
     document.addEventListener('click', onClick);
+    friInit();
     window.addEventListener('hashchange', () => { if (!$('#modal').hidden && !location.hash.startsWith('#/esprit/')) { $('#modal').hidden = true; openId = null; } render(); });
     const gs = $('#globalSearch');
     let deb;
