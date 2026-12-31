@@ -5,6 +5,8 @@
  * GET /stats → totaux publics.
  * Le webhook Discord est un secret (env.DISCORD_WEBHOOK), jamais exposé aux applications. */
 
+import { zelymusic, noterZelymusic } from './zelymusic.js';
+
 const CORS = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
@@ -23,6 +25,7 @@ export default {
       if (!env.ADMIN_KEY || req.headers.get('X-Admin-Key') !== env.ADMIN_KEY) return json({ error: 'forbidden' }, 403);
       return stub.fetch('https://do/reset', { method: 'POST' });
     }
+    if (url.pathname === '/zelymusic' && req.method === 'POST') return zelymusic(req, env, { verifier: verifyFirebaseToken, plain, json, stub });
     if (url.pathname === '/signup' && req.method === 'POST') {
       // Inscription vérifiée : jeton Firebase (compte Google) + fiche lue directement dans Firestore.
       const m = /^Bearer\s+(.+)$/.exec(req.headers.get('Authorization') || '');
@@ -107,6 +110,7 @@ export class Stats {
       return json({ installs: v.get('c:install') || 0, visits: v.get('c:visit') || 0, windows: v.get('c:install:windows') || 0, android: v.get('c:install:android') || 0 });
     }
     if (url.pathname === '/reset') { await S.deleteAll(); return json({ reset: true }); }
+    if (url.pathname === '/zelymusic') return noterZelymusic(S, this.env, await req.json(), { clip, json });
     if (url.pathname === '/signup') return this.signup(await req.json());
     const b = await req.json();
     const id = String(b.id || '');
